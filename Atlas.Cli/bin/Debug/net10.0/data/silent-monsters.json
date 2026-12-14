@@ -1,0 +1,12 @@
+{
+  "banks": [
+    "1_ProcessionSwordShield.bank",
+    "2_GoliathFist.bank",
+    "3_ProcessionSpear.bank",
+    "4_ProcessionBowAxeDagger.bank",
+    "5_Bladehands.bank",
+    "Bow_Foley.bank",
+    "Flail_Foley.bank",
+    "GladiatorSpear.bank"
+  ]
+}

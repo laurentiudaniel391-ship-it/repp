@@ -1,0 +1,22 @@
+{
+  "rules": [
+    {
+      "name": "NoShadows",
+      "fileSuffix": "",
+      "pattern": "casts_shadow(\\s*)=(\\s*)true\\b",
+      "replacement": "casts_shadow${1}=${2}false"
+    },
+    {
+      "name": "MinimapReveal",
+      "fileSuffix": "minimap_visibility_pixel.hlsl",
+      "pattern": "if\\s*\\(\\s*visibility_fully_revealed\\s*>\\s*0\\.5f\\s*\\)\\s*res_color\\s*=\\s*float4\\(\\s*1\\.0f\\s*,\\s*0\\.0f\\s*,\\s*0\\.0f\\s*,\\s*1\\.0f\\s*\\)\\s*;",
+      "replacement": "res_color = max(res_color, 0.18f);"
+    },
+    {
+      "name": "AtlasReveal",
+      "fileSuffix": "minimap_blending_pixel.hlsl",
+      "pattern": "float4\\s+walkable_color\\s*=\\s*float4\\([^;]*\\)\\s*;",
+      "replacement": "lerp(walkable_color, float4(12.0f, 12.0f, 12.0f, 0.1f), walkable_to_edge_ratio);"
+    }
+  ]
+}

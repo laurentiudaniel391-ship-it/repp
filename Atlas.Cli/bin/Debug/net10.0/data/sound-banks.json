@@ -1,0 +1,12 @@
+{
+  "banks": [
+    "ItemDrops.bank",
+    "AnimateWeapon.bank",
+    "Act2Bows.bank",
+    "GladiatorSpear.bank",
+    "PlayerWeaponSwing.bank",
+    "WeaponImpacts.bank",
+    "WeaponSwinging.bank",
+    "FireSurges.bank"
+  ]
+}

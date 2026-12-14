@@ -1,0 +1,305 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Atlas.Core.ViewModels"
+        xmlns:rt="using:Atlas.Core.Runtime"
+        x:Class="Atlas.App.MainWindow"
+        x:DataType="vm:ShellViewModel"
+        x:CompileBindings="True"
+        Title="{Binding Strings.AppName}"
+        Width="780" Height="560"
+        MinWidth="620" MinHeight="420">
+
+  <DockPanel>
+    <!-- Status + save bar -->
+    <Border DockPanel.Dock="Bottom" Padding="10,6" BorderThickness="0,1,0,0"
+            BorderBrush="{DynamicResource SystemBaseLowColor}">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Grid.Column="0" Text="{Binding Settings.StatusMessage}" VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis" />
+        <Button Grid.Column="1" Content="{Binding Strings.Save}" Command="{Binding Settings.SaveCommand}" Padding="14,4" />
+      </Grid>
+    </Border>
+
+    <TabControl Margin="10">
+      <!-- Smoother -->
+      <TabItem Header="{Binding Strings.TabSmoother}">
+        <ScrollViewer>
+          <StackPanel Spacing="8" Margin="12">
+            <TextBlock Text="{Binding Strings.SmootherGamePath}" FontWeight="SemiBold" />
+            <Grid ColumnDefinitions="*,Auto" >
+              <TextBox Grid.Column="0" Text="{Binding Settings.GgpkPath}" Watermark="C:\…\Content.ggpk" Margin="0,0,8,0" />
+              <Button Grid.Column="1" Content="{Binding Strings.SmootherLocateSteam}" Click="LocateSteam_Click" />
+            </Grid>
+            <TextBlock Text="{Binding Strings.SmootherSteamRoot}" />
+            <TextBox Text="{Binding Settings.SteamIndexPath}" Watermark="C:\Program Files (x86)\Steam" />
+            <TextBlock Text="{Binding Strings.SmootherPlanPreview}" FontWeight="SemiBold" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{Binding Strings.SmootherPlanButton}" Click="PlanDryRun_Click" />
+              <Button Content="{Binding Strings.SmootherApply}" Click="ApplyPatch_Click" />
+              <Button Content="{Binding Strings.SmootherRestore}" Click="RestorePatch_Click" />
+            </StackPanel>
+            <TextBox Text="{Binding Settings.PlanPreview}" AcceptsReturn="True" IsReadOnly="True"
+                     Height="130" TextWrapping="Wrap" FontFamily="Consolas" FontSize="11" />
+            <Separator />
+            <TextBlock Text="{Binding Strings.SmootherBundleTitle}" FontWeight="SemiBold" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="{Binding Strings.SmootherBundleCodec}" VerticalAlignment="Center" />
+              <ComboBox SelectedIndex="{Binding Settings.BundleCodecIndex}" Width="120">
+                <ComboBoxItem Content="identity" />
+                <ComboBoxItem Content="lzss" />
+                <ComboBoxItem Content="oodle" />
+              </ComboBox>
+              <Button Content="{Binding Strings.SmootherBundlePlan}" Click="BundlePlan_Click" />
+              <Button Content="{Binding Strings.SmootherBundleApply}" Click="BundleApply_Click" />
+              <Button Content="{Binding Strings.SmootherBundleRestore}" Click="BundleRestore_Click" />
+            </StackPanel>
+            <TextBlock Text="{Binding Strings.SmootherBundlePreview}" />
+            <TextBox Text="{Binding Settings.BundlePlanPreview}" AcceptsReturn="True" IsReadOnly="True"
+                     Height="110" TextWrapping="Wrap" FontFamily="Consolas" FontSize="11" />
+            <Separator />
+            <CheckBox Content="{Binding Strings.SmootherMinimap}" IsChecked="{Binding Settings.MinimapReveal}" />
+            <CheckBox Content="{Binding Strings.SmootherDarkness}" IsChecked="{Binding Settings.RemoveDarkness}" />
+            <CheckBox Content="{Binding Strings.SmootherLights}" IsChecked="{Binding Settings.BetterLights}" />
+            <CheckBox Content="{Binding Strings.SmootherShadows}" IsChecked="{Binding Settings.ImprovedShadows}" />
+            <CheckBox Content="{Binding Strings.SmootherMonsterHp}" IsChecked="{Binding Settings.MonsterHp}" />
+            <CheckBox Content="{Binding Strings.SmootherZoom}" IsChecked="{Binding Settings.CameraZoom}" />
+            <CheckBox Content="{Binding Strings.SmootherZeroFx}" IsChecked="{Binding Settings.ZeroEffects}" />
+            <CheckBox Content="{Binding Strings.SmootherMtx}" IsChecked="{Binding Settings.RemoveMtx}" />
+            <CheckBox Content="{Binding Strings.SmootherIcons}" IsChecked="{Binding Settings.ShowIcons}" />
+            <Separator />
+            <CheckBox Content="{Binding Strings.SmootherSoundsOff}" IsChecked="{Binding Settings.DisableSounds}" />
+            <CheckBox Content="{Binding Strings.SmootherSilentSkills}" IsChecked="{Binding Settings.SilentSkills}" />
+            <CheckBox Content="{Binding Strings.SmootherSilentMonsters}" IsChecked="{Binding Settings.SilentMonsters}" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem Header="Auto Farm">
+        <ScrollViewer>
+          <StackPanel Spacing="8" Margin="12">
+            <TextBlock Text="Auto Farm — Continuous Farming Bot" FontWeight="SemiBold" FontSize="15" />
+            <TextBlock TextWrapping="Wrap"
+                       Text="Continuously explores and kills monsters (outside and inside aggro range), opens chests &amp; boulders, interacts with waypoints/events/quest NPCs, loots worthwhile items, drinks flasks, changes zones, and automatically resurrects at checkpoint on death. Never stops at low HP — only stops on Stop or holding Escape." />
+            <WrapPanel Orientation="Horizontal" ItemSpacing="14" LineSpacing="6">
+              <CheckBox Content="Live input enabled" IsChecked="{Binding Settings.LiveInputEnabled}" />
+              <CheckBox Content="Auto flasks (&lt;70% HP)" IsChecked="{Binding Settings.FlaskEnabled}" />
+              <CheckBox Content="Filtered autoloot" IsChecked="{Binding Settings.AutolootOn}" />
+              <CheckBox Content="Zone level guard" IsChecked="{Binding Settings.ZoneLevelGuardEnabled}" />
+              <CheckBox Content="Dodge swarm (Space)" IsChecked="{Binding Settings.DodgeEnabled}" />
+            </WrapPanel>
+            <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="4">
+              <TextBlock Text="Target window" VerticalAlignment="Center" />
+              <TextBox Text="{Binding Settings.InputTargetWindowTitle}" Watermark="Path of Exile 2" Width="160" />
+              <TextBlock Text="Char lvl" VerticalAlignment="Center" />
+              <TextBox Text="{Binding Settings.CharacterLevel}" Width="46" />
+              <Button x:Name="AutoFarmScanLevel" Content="Scan Lvl" Click="AutoFarmScanLevel_Click" Padding="8,4" />
+              <TextBlock x:Name="AutoFarmLiveLevel" Text="Mem lvl: --" VerticalAlignment="Center" Opacity="0.8" />
+              <CheckBox Content="Auto-sell full bag" IsChecked="{Binding Settings.AutoSellFullInventory}" />
+              <TextBlock Text="Portal" VerticalAlignment="Center" />
+              <TextBox Text="{Binding Settings.PortalKey}" Width="34" />
+              <TextBlock Text="Fallback X/Y" VerticalAlignment="Center" />
+              <TextBox x:Name="AutoFarmX" Text="960" Width="54" />
+              <TextBox x:Name="AutoFarmY" Text="400" Width="54" />
+            </WrapPanel>
+            <WrapPanel Orientation="Horizontal" ItemSpacing="10" LineSpacing="4">
+              <TextBlock Text="Skills (aim+key, ms cooldown):" VerticalAlignment="Center" FontWeight="SemiBold" />
+              <CheckBox Content="Q" IsChecked="{Binding Settings.SkillQEnabled}" />
+              <TextBox Text="{Binding Settings.SkillQCooldownMs}" Width="54" />
+              <CheckBox Content="W" IsChecked="{Binding Settings.SkillWEnabled}" />
+              <TextBox Text="{Binding Settings.SkillWCooldownMs}" Width="54" />
+              <CheckBox Content="E" IsChecked="{Binding Settings.SkillEEnabled}" />
+              <TextBox Text="{Binding Settings.SkillECooldownMs}" Width="54" />
+              <CheckBox Content="R" IsChecked="{Binding Settings.SkillREnabled}" />
+              <TextBox Text="{Binding Settings.SkillRCooldownMs}" Width="54" />
+              <CheckBox Content="T" IsChecked="{Binding Settings.SkillTEnabled}" />
+              <TextBox Text="{Binding Settings.SkillTCooldownMs}" Width="54" />
+              <TextBlock Text="Min MP%" VerticalAlignment="Center" />
+              <TextBox Text="{Binding Settings.SkillMinManaPercent}" Width="42" />
+            </WrapPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button x:Name="AutoFarmStart" Content="Start Auto Farm" Click="AutoFarmStart_Click" Padding="18,6" />
+              <Button x:Name="AutoFarmStop" Content="Stop Auto Farm" Click="AutoFarmStop_Click" IsEnabled="False" Padding="18,6" />
+              <TextBlock x:Name="AutoFarmStatus" Text="Idle" VerticalAlignment="Center" FontWeight="SemiBold" />
+            </StackPanel>
+            <TextBox x:Name="AutoFarmResult" Text="Idle — click Start Auto Farm to begin continuous farming."
+                     IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                     FontFamily="Consolas" FontSize="11" MinHeight="220" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem Header="Manual controls">
+        <ScrollViewer>
+          <StackPanel Spacing="8" Margin="12">
+            <TextBlock Text="Explicit single clicks — no routing or automatic combat" FontWeight="SemiBold" />
+            <TextBlock Text="Review a game screenshot, enter client coordinates, then send one click. Requires Python, the source workspace and a built Debug CLI. Hold Escape to abort before delivery." TextWrapping="Wrap" />
+            <TextBlock Text="Agent workspace (folder containing tools and src)" />
+            <TextBox x:Name="ManualWorkspace" Watermark="Agent workspace path" />
+            <TextBlock Text="Reviewed screenshot (maximum age: 5 minutes)" />
+            <TextBox x:Name="ManualCapture" Watermark="Full path to reviewed screenshot" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="Client X" VerticalAlignment="Center" />
+              <TextBox x:Name="ManualX" Text="960" Width="90" />
+              <TextBlock Text="Client Y" VerticalAlignment="Center" />
+              <TextBox x:Name="ManualY" Text="400" Width="90" />
+            </StackPanel>
+            <CheckBox x:Name="ManualReviewed" Content="I reviewed this screenshot and verified the selected coordinate." />
+            <TextBlock Text="Attack target name (required only for attack)" />
+            <TextBox x:Name="ManualTarget" Watermark="Confirmed hostile name; Player entities are excluded" />
+            <CheckBox x:Name="ManualHostile" Content="I independently confirmed this target is a hostile, not a player or summon." />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="ManualMove" Content="Move once (left click)" Click="ManualMove_Click" />
+              <Button x:Name="ManualAttack" Content="Attack once (right click)" Click="ManualAttack_Click" />
+            </StackPanel>
+            <TextBlock Text="Each press consumes the review confirmation. Click delivery does not verify movement or damage." TextWrapping="Wrap" />
+            <Separator />
+            <TextBlock Text="Persistent live loop (Start/Stop)" FontWeight="SemiBold" />
+            <TextBlock Text="Uses the Client X/Y above as the movement point. Requires liveInputEnabled + input target title in settings and data/offsets.json. Escape or Stop ends the loop; incomplete reads and stuck movement stop it too." TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="LiveLoopStart" Content="Start live loop" Click="LiveLoopStart_Click" />
+              <Button x:Name="LiveLoopStop" Content="Stop live loop" Click="LiveLoopStop_Click" IsEnabled="False" />
+            </StackPanel>
+            <TextBox x:Name="ManualResult" Text="Idle — no input sent" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="100" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- Autopilot -->
+      <TabItem Header="{Binding Strings.TabAutopilot}">
+        <ScrollViewer>
+          <StackPanel Spacing="8" Margin="12">
+            <TextBlock TextWrapping="Wrap" Text="Start in mock mode, or connect to live memory. Both modes log decisions only; no game input is sent." />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="Connect live (read-only)" Click="ConnectLive_Click" />
+              <Button Content="Use mock" Click="UseMock_Click" />
+            </StackPanel>
+            <TextBlock Text="{Binding Run.Status}" TextWrapping="Wrap" />
+            <ListBox ItemsSource="{Binding Run.LiveLoot}" MaxHeight="110" />
+            <Separator />
+            <TextBlock Text="{Binding Strings.AutopilotKillCategories}" FontWeight="SemiBold" />
+            <CheckBox Content="{Binding Strings.AutopilotKillNormal}" IsChecked="{Binding Settings.KillShowNormal}" />
+            <CheckBox Content="{Binding Strings.AutopilotKillMagic}" IsChecked="{Binding Settings.KillShowMagic}" />
+            <CheckBox Content="{Binding Strings.AutopilotKillRare}" IsChecked="{Binding Settings.KillShowRare}" />
+            <CheckBox Content="{Binding Strings.AutopilotKillUnique}" IsChecked="{Binding Settings.KillShowUnique}" />
+            <Separator />
+            <TextBlock Text="Decision log — not executed" FontWeight="SemiBold" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="Start / resume" Command="{Binding Run.StartCommand}" />
+              <Button Content="{Binding Strings.AutopilotStop}" Command="{Binding Run.StopCommand}" />
+              <Button Content="{Binding Strings.AutopilotStep}" Command="{Binding Run.StepCommand}" />
+            </StackPanel>
+            <ListBox ItemsSource="{Binding Run.Actions}" Height="170">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="rt:AgentAction">
+                  <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBlock Text="{Binding Tick}" Opacity="0.7" />
+                    <TextBlock Text="{Binding Kind}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Detail}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- Flask -->
+      <TabItem Header="{Binding Strings.TabFlask}">
+        <ScrollViewer>
+          <StackPanel Spacing="8" Margin="12">
+            <CheckBox Content="{Binding Strings.FlaskEnable}" IsChecked="{Binding Settings.FlaskEnabled}" />
+            <Separator />
+            <Grid ColumnDefinitions="160,120" RowDefinitions="Auto,Auto,Auto">
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Strings.FlaskHealthKey}" VerticalAlignment="Center" />
+              <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Settings.HealthKey}" />
+              <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Strings.FlaskHealthMin}" VerticalAlignment="Center" />
+              <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Settings.HealthIntervalMinMs}" />
+              <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding Strings.FlaskHealthMax}" VerticalAlignment="Center" />
+              <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Settings.HealthIntervalMaxMs}" />
+            </Grid>
+            <Separator />
+            <Grid ColumnDefinitions="160,120" RowDefinitions="Auto,Auto,Auto">
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Strings.FlaskManaKey}" VerticalAlignment="Center" />
+              <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Settings.ManaKey}" />
+              <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Strings.FlaskManaThreshold}" VerticalAlignment="Center" />
+              <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Settings.ManaThresholdPercent}" />
+              <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding Strings.FlaskManaMin}" VerticalAlignment="Center" />
+              <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Settings.ManaIntervalMinMs}" />
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- Buffs -->
+      <TabItem Header="{Binding Strings.TabBuffs}">
+        <ScrollViewer>
+          <StackPanel Spacing="8" Margin="12">
+            <TextBlock Text="{Binding Strings.BuffsInputMethod}" FontWeight="SemiBold" />
+            <ComboBox SelectedIndex="{Binding Settings.BuffInputMethodIndex}" Width="220">
+              <ComboBoxItem Content="{Binding Strings.BuffsMethodOriginal}" />
+              <ComboBoxItem Content="{Binding Strings.BuffsMethodSteam}" />
+            </ComboBox>
+            <TextBlock TextWrapping="Wrap" Text="{Binding Strings.BuffsNote}" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- Autoloot -->
+      <TabItem Header="{Binding Strings.TabAutoloot}">
+        <ScrollViewer>
+          <StackPanel Spacing="8" Margin="12">
+            <CheckBox Content="{Binding Strings.AutolootEnable}" IsChecked="{Binding Settings.AutolootOn}" />
+            <Grid ColumnDefinitions="160,120">
+              <TextBlock Grid.Column="0" Text="{Binding Strings.AutolootRadius}" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" Text="{Binding Settings.AutolootRadius}" />
+            </Grid>
+            <CheckBox Content="{Binding Strings.AutolootSkipOn}" IsChecked="{Binding Settings.AutolootSkipOn}" />
+            <TextBlock TextWrapping="Wrap" Text="{Binding Strings.AutolootNote}" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- Overlay -->
+      <TabItem Header="{Binding Strings.TabOverlay}">
+        <ScrollViewer>
+          <StackPanel Spacing="8" Margin="12">
+            <TextBlock Text="{Binding Strings.OverlayTitle}" FontWeight="SemiBold" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{Binding Strings.OverlayCurrency}" Click="OpenCurrency_Click" />
+              <Button Content="{Binding Strings.OverlayKill}" Click="OpenKill_Click" />
+              <Button Content="{Binding Strings.OverlayTimer}" Click="OpenTimer_Click" />
+            </StackPanel>
+            <Separator />
+            <Grid ColumnDefinitions="170,120" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Strings.OverlayKillPos}" VerticalAlignment="Center" />
+              <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                <TextBox Text="{Binding Settings.KillOverlayX}" Width="54" />
+                <TextBox Text="{Binding Settings.KillOverlayY}" Width="54" />
+              </StackPanel>
+              <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Strings.OverlayTimerPos}" VerticalAlignment="Center" />
+              <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                <TextBox Text="{Binding Settings.TimerOverlayX}" Width="54" />
+                <TextBox Text="{Binding Settings.TimerOverlayY}" Width="54" />
+              </StackPanel>
+              <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding Strings.OverlayTimerEntries}" VerticalAlignment="Center" />
+              <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Settings.TimerEntryCount}" />
+              <CheckBox Grid.Row="3" Grid.Column="0" Content="{Binding Strings.OverlayHideNames}" IsChecked="{Binding Settings.TimerHideNames}" />
+            </Grid>
+            <Separator />
+            <TextBlock Text="{Binding Strings.OverlayLiveInput}" FontWeight="SemiBold" />
+            <CheckBox Content="{Binding Strings.OverlayLiveEnable}" IsChecked="{Binding Settings.LiveInputEnabled}" />
+            <TextBlock Text="{Binding Strings.OverlayLiveTarget}" />
+            <TextBox Text="{Binding Settings.InputTargetWindowTitle}" Watermark="e.g. AtlasHarness" />
+            <TextBlock TextWrapping="Wrap" Text="{Binding Strings.OverlayLiveNote}" />
+            <Separator />
+            <TextBlock Text="{Binding Strings.OverlayLanguageFile}" />
+            <TextBox Text="{Binding Settings.LanguageFile}" Watermark="path to ui.lang (optional, applies on restart)" />
+            <TextBlock Text="{Binding Strings.OverlayDataDir}" />
+            <TextBox Text="{Binding Settings.DataDirectory}" Watermark="path to data directory (drops.json etc.)" />
+            <Button Content="{Binding Strings.OverlayReloadLang}" Click="ReloadLanguage_Click" HorizontalAlignment="Left" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>
