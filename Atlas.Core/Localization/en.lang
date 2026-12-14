@@ -1,0 +1,99 @@
+# Atlas Agent — English reference strings (authored for this program).
+# Format: key=value per line, '#' comments. Other language files are
+# subsets: missing keys fall back to this reference pack.
+language.name=English
+
+app.name=Atlas Agent
+app.tagline=Local automation shell
+
+tab.smoother=Smoother
+tab.autopilot=Autopilot
+tab.flask=Flask
+tab.buffs=Buffs
+tab.autoloot=Autoloot
+tab.overlay=Overlay
+
+common.save=Save settings
+common.saved=Saved
+
+smoother.gamePath=Content.ggpk path
+smoother.locateSteam=Locate via Steam
+smoother.steamRoot=Steam root
+smoother.minimap=Reveal minimap
+smoother.darkness=Remove atlas darkness
+smoother.lights=Cheap lights (stub AO/GI)
+smoother.shadows=No shadows
+smoother.monsterHp=Monster life/shield = 1 (visual)
+smoother.zoom=Camera zoom
+smoother.zeroFx=Clear zero-effect hooks
+smoother.mtx=Remove MTX visuals
+smoother.icons=Show icons
+smoother.soundsOff=Mute all banks
+smoother.silentSkills=Silent skills
+smoother.silentMonsters=Silent monsters
+
+autopilot.killCategories=Kills to report
+autopilot.killNormal=Normal
+autopilot.killMagic=Magic
+autopilot.killRare=Rare
+autopilot.killUnique=Unique boss
+autopilot.engineNote=Decision engine drives actions from the configured provider (mock in v1).
+autopilot.start=Start mock run
+autopilot.stop=Stop
+autopilot.step=Step once
+autopilot.actionLog=Action log (mock provider)
+smoother.apply=Apply patches (write copy)…
+smoother.restore=Restore originals…
+smoother.planButton=Plan dry-run…
+smoother.planPreview=Dry-run patch plan (read-only)
+
+flask.enable=Enable flask automation
+flask.healthKey=Health key
+flask.healthMin=Health delay min (ms)
+flask.healthMax=Health delay max (ms)
+flask.manaKey=Mana key
+flask.manaThreshold=Mana threshold (%)
+flask.manaMin=Mana delay min (ms)
+
+buffs.inputMethod=Buff input method
+buffs.methodOriginal=Original (OS SendInput)
+buffs.methodSteam=Steam (PS/2)
+buffs.note=Live delivery uses the guarded SendInput backend; see GAME_TEST_PLAN.md.
+
+autoloot.enable=Enable autoloot
+autoloot.radius=Pickup radius
+autoloot.skipOn=Skip while moving
+autoloot.note=Only worthwhile items inside the radius produce pickups.
+
+overlay.title=Orbital overlays
+overlay.currency=Currency overlay
+overlay.kill=Kill overlay
+overlay.timer=Timer overlay
+overlay.killPos=Kill overlay X/Y
+overlay.timerPos=Timer overlay X/Y
+overlay.timerEntries=Timer entries
+overlay.hideNames=Hide timer names
+overlay.liveInput=Live input (opt-in)
+overlay.liveEnable=Enable live delivery
+overlay.liveTarget=Target window title (must be foreground)
+overlay.liveNote=Delivery refuses to run unless the foreground title matches. Hold Escape to abort.
+overlay.languageFile=UI language file (optional subset pack)
+overlay.dataDir=Data directory (drops/currency/rules JSON)
+overlay.reloadLang=Reload language now
+smoother.bundleTitle=Bundles2 payloads
+smoother.bundleCodec=Codec
+smoother.bundlePlan=Bundle plan…
+smoother.bundleApply=Bundle apply…
+smoother.bundleRestore=Bundle restore…
+smoother.bundlePreview=Bundle patch plan (read-only)
+overlay.currencyTitle=Atlas Currency
+overlay.killTitle=Atlas Kill
+overlay.timerTitle=Atlas Timer
+
+action.drinkHealth=Drink health flask
+action.drinkMana=Drink mana flask
+action.pickup=Pickup {0}
+
+error.notFound=Not found
+error.savedTo=Saved to {0}
+status.ready=Ready

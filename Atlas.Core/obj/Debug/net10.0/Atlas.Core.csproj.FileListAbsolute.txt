@@ -1,0 +1,11 @@
+F:\POE 2\agent\src\Atlas.Core\obj\Debug\net10.0\Atlas.Core.GeneratedMSBuildEditorConfig.editorconfig
+F:\POE 2\agent\src\Atlas.Core\obj\Debug\net10.0\Atlas.Core.AssemblyInfoInputs.cache
+F:\POE 2\agent\src\Atlas.Core\obj\Debug\net10.0\Atlas.Core.AssemblyInfo.cs
+F:\POE 2\agent\src\Atlas.Core\obj\Debug\net10.0\Atlas.Core.csproj.CoreCompileInputs.cache
+F:\POE 2\agent\src\Atlas.Core\bin\Debug\net10.0\Atlas.Core.deps.json
+F:\POE 2\agent\src\Atlas.Core\bin\Debug\net10.0\Atlas.Core.dll
+F:\POE 2\agent\src\Atlas.Core\bin\Debug\net10.0\Atlas.Core.pdb
+F:\POE 2\agent\src\Atlas.Core\obj\Debug\net10.0\Atlas.Core.dll
+F:\POE 2\agent\src\Atlas.Core\obj\Debug\net10.0\refint\Atlas.Core.dll
+F:\POE 2\agent\src\Atlas.Core\obj\Debug\net10.0\Atlas.Core.pdb
+F:\POE 2\agent\src\Atlas.Core\obj\Debug\net10.0\ref\Atlas.Core.dll
